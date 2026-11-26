@@ -14,15 +14,25 @@ DSH 会把每个 MCP 服务器挂成普通的 Loader 条目，所以官方唯一
 
 ## 安装
 
-本包没有发布到任何 registry，请从本仓库安装：
+在 DSH 左侧栏打开 **插件 → 添加插件**，粘贴：
 
-```bash
-dsh plugin add github:<owner>/dsh-mcp-tools-panel#<完整 40 位 commit> --profile desktop
+```
+github:sleepray/dsh-mcp-tools-panel
 ```
 
-请固定完整的 commit，不要用分支或标签：DSH 只把固定到完整 commit 的 Git 插件视为可更新。
+装的是默认分支的最新提交。桌面版没有 `dsh` 命令行，走这个界面即可；想升级时卸下重装。
 
-也可以把 `github:<owner>/dsh-mcp-tools-panel` 直接贴进 DSH 插件页的添加框。
+**固定版本**：在末尾加上 `#` 和完整 commit，DSH 会把它标记为可更新，之后能从插件页升级：
+
+```
+github:sleepray/dsh-mcp-tools-panel#f604cb5bdf913e15ca4564012abd26b8e5fe2406
+```
+
+带 CLI 的部署也可以直接执行：
+
+```bash
+dsh plugin add github:sleepray/dsh-mcp-tools-panel --profile desktop
+```
 
 要求 DSH `>=0.2.1-rc.5 <0.3.0`。
 

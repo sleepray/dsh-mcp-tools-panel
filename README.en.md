@@ -20,17 +20,27 @@ a 3-second and a 15-second first token.
 
 ## Install
 
-The package is not published to a registry. Install it from this repository:
+Open **Plugins → Add plugin** in DSH's left sidebar and paste:
 
-```bash
-dsh plugin add github:<owner>/dsh-mcp-tools-panel#<full-40-character-commit> --profile desktop
+```
+github:sleepray/dsh-mcp-tools-panel
 ```
 
-Pin a full commit rather than a branch or tag: DSH treats only commit-pinned Git
-bundles as updatable.
+That installs the latest commit on the default branch. Desktop builds have no
+`dsh` command, so this field is the way in; reinstall to upgrade.
 
-You can also paste `github:<owner>/dsh-mcp-tools-panel` into the add-plugin field
-of DSH's plugin page.
+**Pinned version**: append `#` and a full commit, and DSH marks the bundle
+updatable so the plugin page can upgrade it later:
+
+```
+github:sleepray/dsh-mcp-tools-panel#f604cb5bdf913e15ca4564012abd26b8e5fe2406
+```
+
+Deployments with the CLI can also run:
+
+```bash
+dsh plugin add github:sleepray/dsh-mcp-tools-panel --profile desktop
+```
 
 Requires DSH `>=0.2.1-rc.5 <0.3.0`.
 
