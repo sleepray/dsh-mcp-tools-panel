@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MCP 服务器",
+    "description": "在左侧栏列出所有 MCP 连接，并逐个开启或关闭。"
+  }
+}

@@ -1,0 +1,5 @@
+# Bundle patch: where this plugin mounts in the DSH plugin chain.
+# The Client module renders the left-sidebar entry and its page.
+- insert:
+    - id: 'dsh-mcp-tools-panel:servers'
+      name: 'dsh-mcp-tools-panel'
