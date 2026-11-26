@@ -1,5 +1,7 @@
 # dsh-mcp-tools-panel
 
+[简体中文](./README.zh.md) · **English**
+
 A DeepSeek Harness (DSH) plugin: a left-sidebar panel that lists every MCP
 connection mounted in the current profile and gives each one its own on/off
 switch.
