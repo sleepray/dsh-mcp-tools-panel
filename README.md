@@ -1,78 +1,59 @@
 # dsh-mcp-tools-panel
 
-[简体中文](./README.zh.md) · **English**
+**简体中文** · [English](./README.en.md)
 
-A DeepSeek Harness (DSH) plugin: a left-sidebar panel that lists every MCP
-connection mounted in the current profile and gives each one its own on/off
-switch.
+一个 DeepSeek Harness（DSH）插件：在左侧栏提供一个面板，列出当前 profile 里挂载的所有 MCP 连接，并给每一个配上独立的开关。
 
-DSH mounts MCP servers as ordinary Loader entries, so the only built-in place to
-switch one is the plugin list — one row among hundreds, and each MCP server you
-add is another entry to hunt for. This panel collects them in one place.
+DSH 会把每个 MCP 服务器挂成普通的 Loader 条目，所以官方唯一的开关位置是插件列表——那里有几百行，每加一个 MCP 服务器就多一条要找。这个面板把它们收在一处。
 
-## Why it exists
+## 为什么需要它
 
-An MCP server contributes its whole tool list to every session's prompt. A large
-server (the REA MCP server ships 229 tools, ~340 KB of tool definitions, roughly
-87k tokens) makes the first round of a new session wait for a full prefill. Being
-able to switch such a server off when it is not needed is the difference between
-a 3-second and a 15-second first token.
+一个 MCP 服务器会把它全部的工具列表带进每个会话的提示词。体积大的服务器代价很直观：REA MCP 服务器提供 229 个工具，约 340 KB 工具定义，折合 8.7 万 token 左右——新会话的第一轮必须为它做一次完整的 prefill。
 
-## Install
+不需要它的时候能关掉，就是「3 秒出第一个字」和「15 秒才出第一个字」的差别。
 
-The package is not published to a registry. Install it from this repository:
+## 安装
+
+本包没有发布到任何 registry，请从本仓库安装：
 
 ```bash
-dsh plugin add github:<owner>/dsh-mcp-tools-panel#<full-40-character-commit> --profile desktop
+dsh plugin add github:<owner>/dsh-mcp-tools-panel#<完整 40 位 commit> --profile desktop
 ```
 
-Pin a full commit rather than a branch or tag: DSH treats only commit-pinned Git
-bundles as updatable.
+请固定完整的 commit，不要用分支或标签：DSH 只把固定到完整 commit 的 Git 插件视为可更新。
 
-You can also paste `github:<owner>/dsh-mcp-tools-panel` into the add-plugin field
-of DSH's plugin page.
+也可以把 `github:<owner>/dsh-mcp-tools-panel` 直接贴进 DSH 插件页的添加框。
 
-Requires DSH `>=0.2.1-rc.5 <0.3.0`.
+要求 DSH `>=0.2.1-rc.5 <0.3.0`。
 
-## What the panel does
+## 面板做了什么
 
-- Lists every Loader entry whose module is `@deepseek-ai/dsh-mcp-client`.
-- Shows the entry name (`mcp-rea`, `mcp-github`, …), its module, and the saved
-  state read live from the profile.
-- Switches an entry by calling the profile's own
-  `pluginManager.setPluginEnabled(entryId, next)` Remote — the same operation the
-  plugin manager performs.
-- Re-reads the profile after every switch, so the badge shows the saved state
-  rather than the requested one.
-- Reports what the plugin manager answered: applied, restart required,
-  overridden by a higher-priority layer, or cancelled.
+- 列出所有模块为 `@deepseek-ai/dsh-mcp-client` 的 Loader 条目；
+- 显示条目名（`mcp-rea`、`mcp-github`……）、所属模块，以及从 profile 实时读取的保存状态；
+- 通过 profile 自己的 `pluginManager.setPluginEnabled(entryId, next)` Remote 切换条目——和插件管理器执行的是同一个操作；
+- 每次切换后重新读取 profile，所以徽标显示的是已保存的状态，而不是刚刚请求的状态；
+- 如实转述插件管理器的结果：已应用、需要重启、被更高优先级配置覆盖、或已取消。
 
-A switch changes what **later** sessions compose. A session that already started
-keeps the tool list it loaded.
+开关改变的是**后续**会话组装的内容。已经开始的会话保持它当初加载的工具列表。
 
-The panel adds no tool, no service and no state of its own. The profile patch
-stays the single source of truth.
+面板不新增工具、不提供服务、也不自己存状态，profile 配置始终是唯一事实来源。
 
-## Known limitations
+## 已知限制
 
-- **Tool counts are not shown.** The plugin-manager Remote exposes entry
-  identity and enabled state, not the number of tools a connection advertises.
-  Showing it would need a Host-side addition.
-- **Only plugin-manager rows.** Servers registered by an installed plugin at
-  runtime, rather than by a profile patch row, may not be addressable here; the
-  row then reports that it cannot be switched.
-- **Entries DSH manages itself are read-only** and stay disabled in the panel.
+- **不显示工具数量。** plugin-manager Remote 只暴露条目身份和启用状态，不提供某个连接对外公布的工具有多少个。要显示这个数字需要 Host 侧补接口。
+- **只覆盖 plugin-manager 的行。** 由已安装插件在运行时注册、而非由 profile 配置行挂载的服务器，在这里可能无法定位；那一行会提示无法切换。
+- **DSH 自己管理的条目是只读的**，在面板里保持禁用。
 
-## Uninstall
+## 卸载
 
-Remove it from the plugin page, or:
+在插件页移除，或执行：
 
 ```bash
 dsh plugin remove dsh-mcp-tools-panel --profile desktop
 ```
 
-Removing the panel does not change the enabled state of any MCP connection.
+移除面板不会改变任何 MCP 连接的启用状态。
 
-## License
+## 许可证
 
 MIT
